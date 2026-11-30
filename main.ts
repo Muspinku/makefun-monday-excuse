@@ -5,6 +5,7 @@
 // The entry is a fixed string: the program is deterministic and writes
 // exactly this text, no trailing newline, so the gate sees one line of
 // at most 160 characters of UTF-8 and nothing else.
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -36,4 +37,4 @@ if (written.length !== Buffer.byteLength(ENTRY, 'utf8') || written[written.lengt
 if (written.toString('utf8') !== ENTRY) {
   throw new Error('entry.txt does not match ENTRY after writing');
 }
-console.log(`wrote entry.txt: ${ENTRY.length} characters, ${written.length} bytes`);
+console.log(`wrote entry.txt: ${ENTRY.length} characters, ${written.length} bytes, sha256 ${createHash('sha256').update(written).digest('hex')}`);
